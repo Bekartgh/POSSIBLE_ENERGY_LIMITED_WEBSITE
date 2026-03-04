@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Possible Energy Limited</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* --- Base --- */
+  body, html { margin:0; padding:0; font-family:'Roboto',sans-serif; scroll-behavior: smooth; }
+  a { text-decoration:none; color:inherit; }
+  header { position:sticky; top:0; background:#000; display:flex; justify-content:space-between; align-items:center; padding:15px 50px; z-index:1000; }
+  header img { height:60px; }
+  nav a { margin-left:20px; font-weight:500; color:#fff; transition:0.3s; }
+  nav a:hover { color:#FF6700; }
+  /* --- Hero with video --- */
+  .hero { position:relative; height:80vh; color:white; text-align:center; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .hero video { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  .hero::after { content:''; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); z-index:0; }
+  .hero-content { position:relative; z-index:1; }
+  .hero h1 { font-size:3em; margin-bottom:20px; }
+  .hero p { font-size:1.2em; margin-bottom:30px; }
+  .hero button { background:#FF6700; color:#fff; border:none; padding:15px 30px; font-weight:bold; border-radius:5px; cursor:pointer; transition:0.3s; }
+  .hero button:hover { background:#e55a00; }
+  /* --- Sections --- */
+  .section { padding:80px 50px; text-align:center; }
+  .section h2 { font-size:2.5em; margin-bottom:40px; }
+  .cards { display:flex; flex-wrap:wrap; justify-content:center; gap:40px; }
+  .card { background:#fff; border-radius:15px; box-shadow:0 8px 20px rgba(0,0,0,0.1); width:300px; overflow:hidden; transition:transform 0.3s; border:1px solid #eee; cursor:pointer; }
+  .card:hover { transform:translateY(-10px); }
+  .card img { width:100%; height:200px; object-fit:cover; }
+  .card-content { padding:20px; }
+  .card-content h3 { margin-bottom:15px; }
+  .card-content p { font-size:0.95em; color:#666; }
+  /* --- Modal for service details --- */
+  .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:2000; }
+  .modal-content { background:#fff; padding:30px; border-radius:10px; max-width:600px; width:90%; position:relative; text-align:left; }
+  .modal-content h3 { color:#FF6700; margin-bottom:15px; }
+  .close { position:absolute; top:10px; right:15px; font-size:1.5em; cursor:pointer; }
+  /* --- Gallery slider --- */
+  .gallery { display:flex; overflow-x:auto; gap:20px; scroll-behavior:smooth; padding-bottom:20px; }
+  .gallery img, .gallery video { min-width:300px; border-radius:10px; flex-shrink:0; }
+  .gallery::-webkit-scrollbar { display:none; }
+  /* --- Contact Form --- */
+  form { max-width:500px; margin:auto; display:flex; flex-direction:column; gap:15px; }
+  input, textarea { padding:12px; border-radius:5px; border:1px solid #ccc; font-size:1em; }
+  input[type="submit"] { background:#FF6700; color:#fff; font-weight:bold; border:none; cursor:pointer; transition:0.3s; }
+  input[type="submit"]:hover { background:#e55a00; }
+  footer { background:#000; color:white; text-align:center; padding:30px 20px; margin-top:50px; }
+  @media(max-width:768px){ .cards{ flex-direction:column; align-items:center; } }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="https://via.placeholder.com/150x60?text=Logo" alt="Possible Energy Logo">
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <video autoplay muted loop>
+    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <div class="hero-content">
+    <h1>Welcome to Possible Energy</h1>
+    <p>Professional energy solutions across multiple industries</p>
+    <button class="cta" onclick="document.getElementById('services').scrollIntoView()">Explore Services</button>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <h2>About Us</h2>
+  <p>Possible Energy Limited provides petroleum products, heavy-duty equipment supply, haulage services, lubricant oils, and agricultural solutions. We deliver high-quality services to clients with professionalism and innovation.</p>
+</section>
+
+<section class="section" id="services">
+  <h2>Our Services</h2>
+  <div class="cards">
+    <div class="card" onclick="openModal('petroleum')">
+      <img src="https://via.placeholder.com/300x200?text=Petroleum" alt="Petroleum Products">
+      <div class="card-content">
+        <h3>Petroleum Products</h3>
+        <p>High-quality petroleum supply for industries.</p>
+      </div>
+    </div>
+    <div class="card" onclick="openModal('haulage')">
+      <img src="https://via.placeholder.com/300x200?text=Haulage" alt="Haulage Services">
+      <div class="card-content">
+        <h3>Haulage Services</h3>
+        <p>Efficient transport solutions for heavy-duty cargo.</p>
+      </div>
+    </div>
+    <div class="card" onclick="openModal('lubricants')">
+      <img src="https://via.placeholder.com/300x200?text=Lubricants" alt="Lubricant Oils">
+      <div class="card-content">
+        <h3>Lubricant Oils</h3>
+        <p>Premium oils for vehicles and machinery.</p>
+      </div>
+    </div>
+    <div class="card" onclick="openModal('agriculture')">
+      <img src="https://via.placeholder.com/300x200?text=Agriculture" alt="Agriculture Division">
+      <div class="card-content">
+        <h3>Agriculture Division</h3>
+        <p>Energy solutions including combine harvesting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Service Modals -->
+<div class="modal" id="petroleum">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('petroleum')">&times;</span>
+    <h3>Petroleum Products</h3>
+    <p>We supply premium petroleum products to businesses and industries. Reliable and consistent delivery with safety standards.</p>
+  </div>
+</div>
+
+<div class="modal" id="haulage">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('haulage')">&times;</span>
+    <h3>Haulage Services</h3>
+    <p>Our haulage division ensures safe and efficient transport of heavy-duty cargo using modern vehicles and logistics solutions.</p>
+  </div>
+</div>
+
+<div class="modal" id="lubricants">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('lubricants')">&times;</span>
+    <h3>Lubricant Oils</h3>
+    <p>We provide high-quality lubricants to keep machinery, vehicles, and equipment running smoothly and efficiently.</p>
+  </div>
+</div>
+
+<div class="modal" id="agriculture">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('agriculture')">&times;</span>
+    <h3>Agriculture Division</h3>
+    <p>Innovative agriculture solutions including combine harvesting and energy-efficient farming technologies.</p>
+  </div>
+</div>
+
+<section class="section" id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <img src="https://via.placeholder.com/600x400?text=Project+1" alt="Project Image 1">
+    <img src="https://via.placeholder.com/600x400?text=Project+2" alt="Project Image 2">
+    <video controls>
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <h2>Contact Us</h2>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Email Address" required>
+    <textarea placeholder="Your Message" rows="5" required></textarea>
+    <input type="submit" value="Send Message">
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 Possible Energy Limited. All rights reserved.</p>
+</footer>
+
+<script>
+  function openModal(id){ document.getElementById(id).style.display='flex'; }
+  function closeModal(id){ document.getElementById(id).style.display='none'; }
+</script>
+
+</body>
+</html>
